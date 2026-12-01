@@ -41,7 +41,7 @@ if st.button("Run"):
 
     try:
         # Read the selected SQL file beside this Python script.
-        sql_path = Path(__file__).parent / filename
+        sql_path = Path(__file__).parent / "sql_queries" / filename
         sql = sql_path.read_text(encoding="utf-8-sig")
 
         # Your files begin with USE flight_project;.
