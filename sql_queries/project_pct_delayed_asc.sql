@@ -2,11 +2,11 @@ USE flight_project;
 
 SELECT
     -- f.FL_DATE,
-    a.airport_id,
+    -- a.airport_id,
     a.airport_code,
     a.airport_name,
     a.city,
-    a.state,
+    -- a.state,
     -- f.DEST,
     -- destination_airport.description AS destination_airport_name,
     -- airline.description AS airline_name,
