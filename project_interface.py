@@ -29,9 +29,6 @@ asc_desc = {
         "desc"
 }
 
-# button_1 = st.button('Airport')
-# button_2 = st.button('Airline')
-
 selection_1 = st.selectbox("Choose a Report", list(queries))
 selection_2 = st.selectbox("Order By", list(asc_desc))
 selection_3 = st.number_input("Number of Results to Show", min_value = 1, value=10)
