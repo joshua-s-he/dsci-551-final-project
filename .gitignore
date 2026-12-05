@@ -1,0 +1,4 @@
+flights_csv/Zip_Files/
+.DS_Store
+__pycache__/
+*.pyc
