@@ -5,8 +5,8 @@ Run the following prompts from the project folder
 
 ### Load Data
 ``` bash
-python run load_Q12026.py
-python run load_lookup_tables.py
+python run setup/load_Q12026.py
+python run setup/load_lookup_tables.py
 ```
 
 ### Setup Relational Database

@@ -1,6 +1,6 @@
 USE flight_project;
 
--- DROP INDEX idx_delay_report ON flight_project.flights;
+DROP INDEX idx_delay_report ON flight_project.flights;
 
 EXPLAIN ANALYZE
 
