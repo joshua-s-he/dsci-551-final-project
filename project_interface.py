@@ -7,7 +7,7 @@ import streamlit as st
 st.title("U.S. Flight Delay Explorer")
 
 username = st.sidebar.text_input("MySQL username")
-password = st.sidebar.text_input("MySQL password")
+password = st.sidebar.text_input("MySQL password", type='password')
 queries = {
     "Rank airports by percentage departure delay":
         "project_pct_delayed_",
