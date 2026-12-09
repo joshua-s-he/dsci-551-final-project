@@ -22,15 +22,13 @@ flights_csv/               Monthly flight data and lookup tables (CSV)
 setup/                     Scripts that create and load the database
 sql_queries/               The report queries used by the app
 project_interface.py       Streamlit app
-index_benchmark_demo.sql   EXPLAIN ANALYZE example
+index_benchmark_*.sql       Four EXPLAIN ANALYZE benchmark scripts
+index_experiment_results/  Recorded execution plans
 ```
  
 ## Requirements
  
-- Python 3
-- MySQL 8.0 running on `localhost:3306`
-- A MySQL user that can create databases and enable `local_infile`
- 
+ Install the Python dependencies:
 ```bash
 pip install streamlit mysql-connector-python
 ```
@@ -84,8 +82,50 @@ The index can speed up the airport reports but slow the airline percentage repor
 mysql -u YOUR_MYSQL_USERNAME -p flight_project -e "DROP INDEX idx_delay_report ON flights;"
 ```
  
-`index_benchmark_demo.sql` runs `EXPLAIN ANALYZE` on the airport percentage query. Run it with and without the index to compare plans.
+Run the following queries with and without the index to compare indexing plans.
+
+`index_benchmark_pct_delayed_airport.sql` runs `EXPLAIN ANALYZE` on the airport percentage of total flights delayed query.
+
+`index_benchmark_avg_mins_airport.sql` runs `EXPLAIN ANALYZE` on the airport avg mins delayed query.
+
+`index_benchmark_pct_delayed_airline.sql` runs `EXPLAIN ANALYZE` on the airline percentage of total flights delayed query.
+
+`index_benchmark_avg_mins_airline.sql` runs `EXPLAIN ANALYZE` on the airline avg mins delayed query.
+
+## Results from Index Experiments
+
+The experiment compared query execution before and after adding the composite index `idx_delay_report` on `flights (cancelled, dep_delay, origin_airport_id)`. Times are the outermost operator’s completion time from `EXPLAIN ANALYZE`.
+
+| Query | Mean before (ms) | Mean after (ms) | Execution time change | Speedup |
+|---|---:|---:|---|---:|
+| Airports by percentage delayed | 1,467.33 | 1,300.67 | 11.4% lower | 1.13× |
+| Airports by average delay | 675.00 | 356.00 | 47.3% lower | 1.90× |
+| Airlines by percentage delayed | 1,240.67 | 3,424.00 | 176.0% higher | 0.36× |
+| Airlines by average delay | 620.33 | 591.67 | 4.6% lower | 1.05× |
+
+Times are arithmetic means of three recorded executions per query and condition, using the outermost operator's completion time from `EXPLAIN ANALYZE`. Speedup equals mean before time divided by mean after time; values above 1 indicate faster execution.
+
+| Query | Access to `flights` before | Access to `flights` after |
+|---|---|---|
+| Airports by percentage delayed | Table scan | Covering index lookup on `cancelled = 0` |
+| Airports by average delay | Table scan | Covering index range scan on `cancelled = 0` and `dep_delay >= 15` |
+| Airlines by percentage delayed | Table scan | Non-covering index lookup on `cancelled = 0` |
+| Airlines by average delay | Table scan | Table scan; experimental index not chosen |
+
+The index benefited the airport queries because it contained all required columns from `flights`. The airport average-delay query also used the delay threshold to restrict the index range.
+
+The airline percentage query became slower. Its index lookup still processed approximately 1.62 million flights, and the index did not contain `carrier_code`, requiring additional access to the underlying table.
+
+The airline average-delay query retained a table scan. Its small timing reduction does not demonstrate a benefit from using the experimental index.
+
+All four queries retained nested-loop left joins, aggregation using a temporary table, and an explicit sort.
+
+[View the recorded execution plans](index_experiment_results/index_experiment_results.txt)
  
 ## Data Source
  
 U.S. Bureau of Transportation Statistics (BTS) on-time reporting data and lookup tables.
+
+## Versions tested
+- Python 3.14
+- MySQL 26.7.0

@@ -1,0 +1,262 @@
+BEFORE INDEXING
+
+Results from index_benchmark_pct_delayed_airport.sql
+
+
+'-> Sort: pct_dep_delayed DESC  (actual time=1474..1474 rows=157 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=1472..1472 rows=157 loops=1)
+        -> Table scan on <temporary>  (actual time=1472..1472 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=1472..1472 rows=346 loops=1)
+                -> Nested loop left join  (cost=225977 rows=166316) (actual time=1.15..732 rows=1.62e+6 loops=1)
+                    -> Filter: (f.cancelled = 0)  (cost=167766 rows=166316) (actual time=1.02..396 rows=1.62e+6 loops=1)
+                        -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=1.02..330 rows=1.67e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=0.25 rows=1) (actual time=94.8e-6..114e-6 rows=1 loops=1.62e+6)
+'
+
+'-> Sort: pct_dep_delayed DESC  (actual time=1439..1439 rows=157 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=1439..1439 rows=157 loops=1)
+        -> Table scan on <temporary>  (actual time=1439..1439 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=1439..1439 rows=346 loops=1)
+                -> Nested loop left join  (cost=350714 rows=166316) (actual time=2.55..695 rows=1.62e+6 loops=1)
+                    -> Filter: (f.cancelled = 0)  (cost=167766 rows=166316) (actual time=0.801..352 rows=1.62e+6 loops=1)
+                        -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.799..286 rows=1.67e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=1 rows=1) (actual time=97.6e-6..117e-6 rows=1 loops=1.62e+6)
+'
+
+'-> Sort: pct_dep_delayed DESC  (actual time=1489..1489 rows=157 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=1489..1489 rows=157 loops=1)
+        -> Table scan on <temporary>  (actual time=1489..1489 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=1489..1489 rows=346 loops=1)
+                -> Nested loop left join  (cost=225977 rows=166316) (actual time=0.339..692 rows=1.62e+6 loops=1)
+                    -> Filter: (f.cancelled = 0)  (cost=167766 rows=166316) (actual time=0.323..352 rows=1.62e+6 loops=1)
+                        -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.322..285 rows=1.67e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=0.25 rows=1) (actual time=96.4e-6..116e-6 rows=1 loops=1.62e+6)
+'
+
+
+Results from index_benchmark_avg_mins_delayed_airport.sql
+
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=694..694 rows=62 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=694..694 rows=62 loops=1)
+        -> Table scan on <temporary>  (actual time=694..694 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=694..694 rows=346 loops=1)
+                -> Nested loop left join  (cost=187168 rows=55433) (actual time=1.45..522 rows=356968 loops=1)
+                    -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=167766 rows=55433) (actual time=1.18..418 rows=356968 loops=1)
+                        -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=1.17..316 rows=1.67e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=0.25 rows=1) (actual time=174e-6..194e-6 rows=1 loops=356968)
+'
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=667..667 rows=62 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=667..667 rows=62 loops=1)
+        -> Table scan on <temporary>  (actual time=667..667 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=667..667 rows=346 loops=1)
+                -> Nested loop left join  (cost=187168 rows=55433) (actual time=0.692..502 rows=356968 loops=1)
+                    -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=167766 rows=55433) (actual time=0.67..397 rows=356968 loops=1)
+                        -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.661..295 rows=1.67e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=0.25 rows=1) (actual time=178e-6..198e-6 rows=1 loops=356968)
+'
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=664..664 rows=62 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=664..664 rows=62 loops=1)
+        -> Table scan on <temporary>  (actual time=663..664 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=663..663 rows=346 loops=1)
+                -> Nested loop left join  (cost=187168 rows=55433) (actual time=0.355..494 rows=356968 loops=1)
+                    -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=167766 rows=55433) (actual time=0.34..391 rows=356968 loops=1)
+                        -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.334..291 rows=1.67e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=0.25 rows=1) (actual time=173e-6..193e-6 rows=1 loops=356968)
+'
+
+
+Results from index_benchmark_pct_delayed_airline.sql
+
+
+'-> Sort: pct_dep_delayed DESC  (actual time=1231..1231 rows=13 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=1229..1229 rows=13 loops=1)
+        -> Table scan on <temporary>  (actual time=1229..1229 rows=13 loops=1)
+            -> Aggregate using temporary table  (actual time=1229..1229 rows=13 loops=1)
+                -> Nested loop left join  (cost=225977 rows=166316) (actual time=0.405..654 rows=1.62e+6 loops=1)
+                    -> Filter: (f.cancelled = 0)  (cost=167766 rows=166316) (actual time=0.352..351 rows=1.62e+6 loops=1)
+                        -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.351..286 rows=1.67e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=74.7e-6..93.8e-6 rows=1 loops=1.62e+6)
+'
+
+'-> Sort: pct_dep_delayed DESC  (actual time=1235..1235 rows=13 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=1235..1235 rows=13 loops=1)
+        -> Table scan on <temporary>  (actual time=1235..1235 rows=13 loops=1)
+            -> Aggregate using temporary table  (actual time=1235..1235 rows=13 loops=1)
+                -> Nested loop left join  (cost=225977 rows=166316) (actual time=0.349..661 rows=1.62e+6 loops=1)
+                    -> Filter: (f.cancelled = 0)  (cost=167766 rows=166316) (actual time=0.331..354 rows=1.62e+6 loops=1)
+                        -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.33..288 rows=1.67e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=75.1e-6..94.4e-6 rows=1 loops=1.62e+6)
+'
+
+'-> Sort: pct_dep_delayed DESC  (actual time=1256..1256 rows=13 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=1256..1256 rows=13 loops=1)
+        -> Table scan on <temporary>  (actual time=1256..1256 rows=13 loops=1)
+            -> Aggregate using temporary table  (actual time=1256..1256 rows=13 loops=1)
+                -> Nested loop left join  (cost=225977 rows=166316) (actual time=0.472..674 rows=1.62e+6 loops=1)
+                    -> Filter: (f.cancelled = 0)  (cost=167766 rows=166316) (actual time=0.445..364 rows=1.62e+6 loops=1)
+                        -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.443..297 rows=1.67e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=76.3e-6..95.8e-6 rows=1 loops=1.62e+6)
+'
+
+
+Results from index_benchmark_avg_mins_airline.sql
+
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=629..629 rows=13 loops=1)
+    -> Table scan on <temporary>  (actual time=629..629 rows=13 loops=1)
+        -> Aggregate using temporary table  (actual time=629..629 rows=13 loops=1)
+            -> Nested loop left join  (cost=187168 rows=55433) (actual time=1.06..499 rows=356968 loops=1)
+                -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=167766 rows=55433) (actual time=0.993..428 rows=356968 loops=1)
+                    -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.983..324 rows=1.67e+6 loops=1)
+                -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=83.6e-6..104e-6 rows=1 loops=356968)
+'
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=627..627 rows=13 loops=1)
+    -> Table scan on <temporary>  (actual time=627..627 rows=13 loops=1)
+        -> Aggregate using temporary table  (actual time=627..627 rows=13 loops=1)
+            -> Nested loop left join  (cost=187168 rows=55433) (actual time=1.28..498 rows=356968 loops=1)
+                -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=167766 rows=55433) (actual time=1.24..427 rows=356968 loops=1)
+                    -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=1.23..326 rows=1.67e+6 loops=1)
+                -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=80.9e-6..101e-6 rows=1 loops=356968)
+'
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=605..605 rows=13 loops=1)
+    -> Table scan on <temporary>  (actual time=605..605 rows=13 loops=1)
+        -> Aggregate using temporary table  (actual time=605..605 rows=13 loops=1)
+            -> Nested loop left join  (cost=187168 rows=55433) (actual time=0.525..477 rows=356968 loops=1)
+                -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=167766 rows=55433) (actual time=0.455..404 rows=356968 loops=1)
+                    -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.446..301 rows=1.67e+6 loops=1)
+                -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=83.8e-6..104e-6 rows=1 loops=356968)
+'
+
+
+
+AFTER INDEXING
+
+Results from index_benchmark_pct_delayed_airport.sql
+
+
+'-> Sort: pct_dep_delayed DESC  (actual time=1289..1289 rows=157 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=1289..1289 rows=157 loops=1)
+        -> Table scan on <temporary>  (actual time=1289..1289 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=1289..1289 rows=346 loops=1)
+                -> Nested loop left join  (cost=999460 rows=831581) (actual time=1.35..590 rows=1.62e+6 loops=1)
+                    -> Covering index lookup on f using idx_delay_report (cancelled = 0)  (cost=84721 rows=831581) (actual time=0.612..294 rows=1.62e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=1 rows=1) (actual time=71.4e-6..90.6e-6 rows=1 loops=1.62e+6)
+'
+
+'-> Sort: pct_dep_delayed DESC  (actual time=1313..1313 rows=157 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=1313..1313 rows=157 loops=1)
+        -> Table scan on <temporary>  (actual time=1313..1313 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=1313..1313 rows=346 loops=1)
+                -> Nested loop left join  (cost=375488 rows=831581) (actual time=0.434..592 rows=1.62e+6 loops=1)
+                    -> Covering index lookup on f using idx_delay_report (cancelled = 0)  (cost=84434 rows=831581) (actual time=0.404..289 rows=1.62e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=0.25 rows=1) (actual time=74.3e-6..93.7e-6 rows=1 loops=1.62e+6)
+'
+
+'-> Sort: pct_dep_delayed DESC  (actual time=1300..1300 rows=157 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=1300..1300 rows=157 loops=1)
+        -> Table scan on <temporary>  (actual time=1300..1300 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=1300..1300 rows=346 loops=1)
+                -> Nested loop left join  (cost=374730 rows=831581) (actual time=0.346..564 rows=1.62e+6 loops=1)
+                    -> Covering index lookup on f using idx_delay_report (cancelled = 0)  (cost=83676 rows=831581) (actual time=0.331..265 rows=1.62e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=0.25 rows=1) (actual time=72e-6..91.3e-6 rows=1 loops=1.62e+6)
+'
+
+
+Results from index_benchmark_avg_mins_delayed_airport.sql
+
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=361..361 rows=62 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=361..361 rows=62 loops=1)
+        -> Table scan on <temporary>  (actual time=361..361 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=361..361 rows=346 loops=1)
+                -> Nested loop left join  (cost=408223 rows=741382) (actual time=0.746..189 rows=356968 loops=1)
+                    -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=148739 rows=741382) (actual time=0.684..98.8 rows=356968 loops=1)
+                        -> Covering index range scan on f using idx_delay_report over (cancelled = 0 AND 15.00 <= dep_delay)  (cost=148739 rows=741382) (actual time=0.68..68.7 rows=356968 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=0.25 rows=1) (actual time=132e-6..152e-6 rows=1 loops=356968)
+'
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=352..352 rows=62 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=352..352 rows=62 loops=1)
+        -> Table scan on <temporary>  (actual time=352..352 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=352..352 rows=346 loops=1)
+                -> Nested loop left join  (cost=408222 rows=741382) (actual time=0.327..185 rows=356968 loops=1)
+                    -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=148739 rows=741382) (actual time=0.316..95.1 rows=356968 loops=1)
+                        -> Covering index range scan on f using idx_delay_report over (cancelled = 0 AND 15.00 <= dep_delay)  (cost=148739 rows=741382) (actual time=0.314..65 rows=356968 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=0.25 rows=1) (actual time=130e-6..151e-6 rows=1 loops=356968)
+'
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=355..355 rows=62 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=355..355 rows=62 loops=1)
+        -> Table scan on <temporary>  (actual time=355..355 rows=346 loops=1)
+            -> Aggregate using temporary table  (actual time=355..355 rows=346 loops=1)
+                -> Nested loop left join  (cost=408222 rows=741382) (actual time=0.391..189 rows=356968 loops=1)
+                    -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=148739 rows=741382) (actual time=0.381..95.4 rows=356968 loops=1)
+                        -> Covering index range scan on f using idx_delay_report over (cancelled = 0 AND 15.00 <= dep_delay)  (cost=148739 rows=741382) (actual time=0.378..65.5 rows=356968 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (airport_id = f.origin_airport_id)  (cost=0.25 rows=1) (actual time=139e-6..160e-6 rows=1 loops=356968)
+'
+
+
+Results from index_benchmark_pct_delayed_airline.sql
+
+'-> Sort: pct_dep_delayed DESC  (actual time=3634..3634 rows=13 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=3634..3634 rows=13 loops=1)
+        -> Table scan on <temporary>  (actual time=3634..3634 rows=13 loops=1)
+            -> Aggregate using temporary table  (actual time=3634..3634 rows=13 loops=1)
+                -> Nested loop left join  (cost=381071 rows=831581) (actual time=38.4..3056 rows=1.62e+6 loops=1)
+                    -> Index lookup on f using idx_delay_report (cancelled = 0)  (cost=90017 rows=831581) (actual time=38.3..2342 rows=1.62e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=331e-6..350e-6 rows=1 loops=1.62e+6)
+'
+
+'-> Sort: pct_dep_delayed DESC  (actual time=3421..3421 rows=13 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=3421..3421 rows=13 loops=1)
+        -> Table scan on <temporary>  (actual time=3421..3421 rows=13 loops=1)
+            -> Aggregate using temporary table  (actual time=3421..3421 rows=13 loops=1)
+                -> Nested loop left join  (cost=1e+6 rows=831581) (actual time=40.2..2853 rows=1.62e+6 loops=1)
+                    -> Index lookup on f using idx_delay_report (cancelled = 0)  (cost=89999 rows=831581) (actual time=39.8..2149 rows=1.62e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=1 rows=1) (actual time=327e-6..345e-6 rows=1 loops=1.62e+6)
+'
+
+'-> Sort: pct_dep_delayed DESC  (actual time=3217..3217 rows=13 loops=1)
+    -> Filter: (`count(f.dep_delay)` >= 1000)  (actual time=3217..3217 rows=13 loops=1)
+        -> Table scan on <temporary>  (actual time=3217..3217 rows=13 loops=1)
+            -> Aggregate using temporary table  (actual time=3217..3217 rows=13 loops=1)
+                -> Nested loop left join  (cost=378562 rows=831581) (actual time=6.73..2646 rows=1.62e+6 loops=1)
+                    -> Index lookup on f using idx_delay_report (cancelled = 0)  (cost=87509 rows=831581) (actual time=6.7..1942 rows=1.62e+6 loops=1)
+                    -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=326e-6..345e-6 rows=1 loops=1.62e+6)
+'
+
+
+Results from index_benchmark_avg_mins_delayed_airline.sql
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=598..598 rows=13 loops=1)
+    -> Table scan on <temporary>  (actual time=598..598 rows=13 loops=1)
+        -> Aggregate using temporary table  (actual time=598..598 rows=13 loops=1)
+            -> Nested loop left join  (cost=427250 rows=741382) (actual time=0.905..470 rows=356968 loops=1)
+                -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=167766 rows=741382) (actual time=0.85..399 rows=356968 loops=1)
+                    -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.826..298 rows=1.67e+6 loops=1)
+                -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=82.9e-6..103e-6 rows=1 loops=356968)
+'
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=586..586 rows=13 loops=1)
+    -> Table scan on <temporary>  (actual time=586..586 rows=13 loops=1)
+        -> Aggregate using temporary table  (actual time=586..586 rows=13 loops=1)
+            -> Nested loop left join  (cost=427250 rows=741382) (actual time=0.419..461 rows=356968 loops=1)
+                -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=167766 rows=741382) (actual time=0.404..392 rows=356968 loops=1)
+                    -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.398..293 rows=1.67e+6 loops=1)
+                -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=79.3e-6..98.7e-6 rows=1 loops=356968)
+'
+
+'-> Sort: avg_min_dep_delayed DESC  (actual time=591..591 rows=13 loops=1)
+    -> Table scan on <temporary>  (actual time=591..591 rows=13 loops=1)
+        -> Aggregate using temporary table  (actual time=591..591 rows=13 loops=1)
+            -> Nested loop left join  (cost=427250 rows=741382) (actual time=0.539..466 rows=356968 loops=1)
+                -> Filter: ((f.cancelled = 0) and (f.dep_delay >= 15.00))  (cost=167766 rows=741382) (actual time=0.523..396 rows=356968 loops=1)
+                    -> Table scan on f  (cost=167766 rows=1.66e+6) (actual time=0.518..296 rows=1.67e+6 loops=1)
+                -> Single-row index lookup on a using PRIMARY (carrier_code = f.carrier_code)  (cost=0.25 rows=1) (actual time=80.5e-6..100e-6 rows=1 loops=356968)
+'
+
