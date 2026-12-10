@@ -19,4 +19,6 @@ AND f.DEP_DELAY >=15
 
 GROUP BY f.carrier_code
 
+HAVING COUNT(f.flight_id) >= 1000
+
 ORDER BY avg_min_dep_delayed DESC;

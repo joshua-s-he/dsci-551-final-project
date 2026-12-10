@@ -28,7 +28,7 @@ AND f.dep_delay >= 15
 
 GROUP BY a.airport_id
 
-HAVING COUNT(f.DEP_DELAY) >= 1000
+HAVING COUNT(f.flight_id) >= 1000
 
 ORDER BY avg_min_dep_delayed DESC;
 

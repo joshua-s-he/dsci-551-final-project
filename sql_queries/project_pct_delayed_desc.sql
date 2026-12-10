@@ -28,7 +28,7 @@ WHERE f.cancelled = 0
 
 GROUP BY a.airport_id
 
-HAVING COUNT(f.dep_delay) >= 1000
+HAVING COUNT(f.flight_id) >= 1000
 
 ORDER BY pct_dep_delayed DESC;
 
