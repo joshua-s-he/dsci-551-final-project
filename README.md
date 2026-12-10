@@ -59,6 +59,12 @@ mysql -u YOUR_MYSQL_USERNAME -p < setup/create_relational_db.sql
 ```
  
 This creates and fills `airports`, `airlines` and `flights`. Running it again rebuilds all three and removes any added indexes.
+
+### 4. Create an index on flights (cancelled, dep_delay, origin_airport_id, carrier_code)
+
+```bash
+mysql -u YOUR_MYSQL_USERNAME -p < setup/create_index_cdo.sql
+```
  
 ## Run the App
  
@@ -70,16 +76,15 @@ Enter your MySQL credentials in the sidebar, choose a report, sort order and num
  
 ## Index Experiment
  
-Take your "before" measurements first, then add an index on `flights (cancelled, dep_delay, origin_airport_id, carrier_code)`:
+ Drop the indexes, and take "before" measurements
+ ```bash
+mysql -u YOUR_MYSQL_USERNAME -p flight_project -e "DROP INDEX idx_delay_report ON flights;"
+```
+
+Then add the index back on `flights (cancelled, dep_delay, origin_airport_id, carrier_code)`:
  
 ```bash
 mysql -u YOUR_MYSQL_USERNAME -p < setup/create_index_cdo.sql
-```
- 
-The index can speed up the airport reports but slow the airline percentage report. To remove it:
- 
-```bash
-mysql -u YOUR_MYSQL_USERNAME -p flight_project -e "DROP INDEX idx_delay_report ON flights;"
 ```
  
 Run the following queries with and without the index to compare indexing plans.
