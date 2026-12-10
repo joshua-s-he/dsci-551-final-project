@@ -13,7 +13,7 @@ Each report can be sorted ascending or descending.
 | Airports by percentage delayed | Share of non-cancelled departures delayed 15+ minutes (airports with 1,000+ departures) |
 | Airports by average delay | Average minutes among departures delayed 15+ minutes (airports with 1,000+ such delays) |
 | Airlines by percentage delayed | Share of non-cancelled departures delayed 15+ minutes (airlines with 1,000+ departures) |
-| Airlines by average delay | Average minutes among departures delayed 15+ minutes |
+| Airlines by average delay | Average minutes among departures delayed 15+ minutes (airlines with 1,000+ departures) |
  
 ## Project Structure
  
@@ -22,7 +22,7 @@ flights_csv/               Monthly flight data and lookup tables (CSV)
 setup/                     Scripts that create and load the database
 sql_queries/               The report queries used by the app
 project_interface.py       Streamlit app
-index_benchmark_*.sql       Four EXPLAIN ANALYZE benchmark scripts
+benchmark_queries/         Four EXPLAIN ANALYZE benchmark scripts
 index_experiment_results/  Recorded execution plans
 ```
  
@@ -76,12 +76,12 @@ Enter your MySQL credentials in the sidebar, choose a report, sort order and num
  
 ## Index Experiment
  
- Drop the indexes, and take "before" measurements
+ Drop the experimental indexes, and take 3 "before" measurements for each query
  ```bash
 mysql -u YOUR_MYSQL_USERNAME -p flight_project -e "DROP INDEX idx_delay_report ON flights;"
 ```
 
-Then add the index back on `flights (cancelled, dep_delay, origin_airport_id, carrier_code)`:
+Then add the index back on `flights (cancelled, dep_delay, origin_airport_id, carrier_code)` and take 3 "after" measurements for each query:
  
 ```bash
 mysql -u YOUR_MYSQL_USERNAME -p < setup/create_index_cdo.sql
@@ -115,8 +115,8 @@ Times are arithmetic means of three recorded executions per query and condition,
 |---|---|---|
 | Airports by percentage delayed | Table scan | Covering index lookup on `cancelled = 0` |
 | Airports by average delay | Table scan | Covering index range scan on `cancelled = 0` and `dep_delay >= 15` |
-| Airlines by percentage delayed | Table scan | Non-covering index lookup on `cancelled = 0` |
-| Airlines by average delay | Table scan | Table scan; experimental index not chosen |
+| Airlines by percentage delayed | Table scan | Covering index lookup on `cancelled = 0` |
+| Airlines by average delay | Table scan | Covering index range scan on `cancelled = 0` and `dep_delay >= 15` |
 
 The index benefited the airport queries because it contained all required columns from `flights`. The airport percentage query’s mean execution time decreased by 11.4%. The airport average-delay query also used the delay threshold to restrict the index range, reducing its mean execution time by 47.3%.
 
