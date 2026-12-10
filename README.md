@@ -109,7 +109,7 @@ The experiment compared query execution before and after adding the composite in
 | Airlines by average delay | 672.33 | 368.00 | 45.3% lower | 1.83× |
 
 
-Times are arithmetic means of three recorded executions per query and condition, using the outermost operator's completion time from `EXPLAIN ANALYZE`. Speedup equals mean before time divided by mean after time; values above 1 indicate faster execution.
+Times are the means of three recorded executions per query and condition, using the outermost operator's completion time from `EXPLAIN ANALYZE`. Speedup equals mean before time divided by mean after time; values above 1 indicate faster execution.
 
 | Query | Access to `flights` before | Access to `flights` after |
 |---|---|---|
