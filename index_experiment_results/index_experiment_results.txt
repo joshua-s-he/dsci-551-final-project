@@ -34,7 +34,7 @@ Results from index_benchmark_pct_delayed_airport.sql
 '
 
 
-Results from index_benchmark_avg_mins_delayed_airport.sql
+Results from index_benchmark_avg_mins_airport.sql
 
 
 '-> Sort: avg_min_dep_delayed DESC  (actual time=694..694 rows=62 loops=1)
@@ -169,7 +169,7 @@ Results from index_benchmark_pct_delayed_airport.sql
 '
 
 
-Results from index_benchmark_avg_mins_delayed_airport.sql
+Results from index_benchmark_avg_mins_airport.sql
 
 
 '-> Sort: avg_min_dep_delayed DESC  (actual time=361..361 rows=62 loops=1)
@@ -234,7 +234,7 @@ Results from index_benchmark_pct_delayed_airline.sql
 '
 
 
-Results from index_benchmark_avg_mins_delayed_airline.sql
+Results from index_benchmark_avg_mins_airline.sql
 
 
 '-> Sort: avg_min_dep_delayed DESC  (actual time=372..372 rows=13 loops=1)
