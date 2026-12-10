@@ -70,7 +70,7 @@ Enter your MySQL credentials in the sidebar, choose a report, sort order and num
  
 ## Index Experiment
  
-Take your "before" measurements first, then add an index on `flights (cancelled, dep_delay, origin_airport_id)`:
+Take your "before" measurements first, then add an index on `flights (cancelled, dep_delay, origin_airport_id, carrier_code)`:
  
 ```bash
 mysql -u YOUR_MYSQL_USERNAME -p < setup/create_index_cdo.sql
@@ -94,14 +94,15 @@ Run the following queries with and without the index to compare indexing plans.
 
 ## Results from Index Experiments
 
-The experiment compared query execution before and after adding the composite index `idx_delay_report` on `flights (cancelled, dep_delay, origin_airport_id)`. Times are the outermost operator’s completion time from `EXPLAIN ANALYZE`.
+The experiment compared query execution before and after adding the composite index `idx_delay_report` on `flights (cancelled, dep_delay, origin_airport_id, carrier_code)`. Times are the outermost operator’s completion time from `EXPLAIN ANALYZE`.
 
 | Query | Mean before (ms) | Mean after (ms) | Execution time change | Speedup |
 |---|---:|---:|---|---:|
 | Airports by percentage delayed | 1,467.33 | 1,300.67 | 11.4% lower | 1.13× |
 | Airports by average delay | 675.00 | 356.00 | 47.3% lower | 1.90× |
-| Airlines by percentage delayed | 1,240.67 | 3,424.00 | 176.0% higher | 0.36× |
-| Airlines by average delay | 620.33 | 591.67 | 4.6% lower | 1.05× |
+| Airlines by percentage delayed | 1,240.67 | 1,230.33 | 0.8% lower | 1.01× |
+| Airlines by average delay | 672.33 | 368.00 | 45.3% lower | 1.83× |
+
 
 Times are arithmetic means of three recorded executions per query and condition, using the outermost operator's completion time from `EXPLAIN ANALYZE`. Speedup equals mean before time divided by mean after time; values above 1 indicate faster execution.
 
@@ -112,13 +113,13 @@ Times are arithmetic means of three recorded executions per query and condition,
 | Airlines by percentage delayed | Table scan | Non-covering index lookup on `cancelled = 0` |
 | Airlines by average delay | Table scan | Table scan; experimental index not chosen |
 
-The index benefited the airport queries because it contained all required columns from `flights`. The airport average-delay query also used the delay threshold to restrict the index range.
+The index benefited the airport queries because it contained all required columns from `flights`. The airport percentage query’s mean execution time decreased by 11.4%. The airport average-delay query also used the delay threshold to restrict the index range, reducing its mean execution time by 47.3%.
 
-The airline percentage query became slower. Its index lookup still processed approximately 1.62 million flights, and the index did not contain `carrier_code`, requiring additional access to the underlying table.
+The airline percentage query used a covering index lookup because the revised index included `carrier_code`. However, it still processed approximately 1.62 million non-cancelled flights. Its mean execution time decreased by only 0.8%, which does not establish a meaningful performance improvement.
 
-The airline average-delay query retained a table scan. Its small timing reduction does not demonstrate a benefit from using the experimental index.
+The airline average-delay query changed from a table scan to a covering index range scan. It read approximately 357,000 qualifying delayed flights, reducing its mean execution time by 45.3%.
 
-All four queries retained nested-loop left joins, aggregation using a temporary table, and an explicit sort.
+All four queries retained nested-loop left joins, aggregation using a temporary table, and an explicit sort. The index improved access to flight data without eliminating these later operations.
 
 [View the recorded execution plans](index_experiment_results/index_experiment_results.txt)
  
